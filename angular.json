@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "delete-confirm-angular:build:production"
+              "buildTarget": "delete-confirm-angular:build:production"
             },
             "development": {
-              "browserTarget": "delete-confirm-angular:build:development"
+              "buildTarget": "delete-confirm-angular:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "delete-confirm-angular:build"
+            "buildTarget": "delete-confirm-angular:build"
           }
         },
         "test": {
@@ -100,5 +100,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }
