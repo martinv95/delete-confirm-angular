@@ -3,7 +3,8 @@ import {
   ElementRef,
   EventEmitter,
   HostListener,
-  Output
+  Output,
+  Renderer2
 } from '@angular/core';
 
 @Directive({
@@ -17,62 +18,62 @@ export class TDeleteConfirmDirective {
 
   private trashIcon = 'url(/assets/delete.svg)';
 
-  constructor(private element: ElementRef) {
+  constructor(private element: ElementRef, private renderer: Renderer2) {
     this.defaultSettings();
   }
 
   private defaultSettings() {
     this.highlight('#e48a8a');
-    console.warn(this.element.nativeElement.style.confirm);
-    this.setBackground();
-    this.element.nativeElement.style['border-radius'] = '3px';
-    this.element.nativeElement.style.margin = '5px';
-    this.element.nativeElement.style.border = 0;
-    this.element.nativeElement.style.height = '40px';
-    this.element.nativeElement.style.width = '40px';
+    this.setBackgroundWithTreshIcon();
+    this.renderer.setStyle(this.element.nativeElement, 'border-radius', '3px');
+    this.renderer.setStyle(this.element.nativeElement, 'margin', '5px');
+    this.renderer.setStyle(this.element.nativeElement, 'border', '0');
+    this.renderer.setStyle(this.element.nativeElement, 'height', '40px');
+    this.renderer.setStyle(this.element.nativeElement, 'width', '40px');
+    this.renderer.setStyle(this.element.nativeElement, 'background-image', this.trashIcon);
   }
 
   @HostListener('mouseenter') onMouseEnter() {
     this.highlight('#e02f2f');
-    this.element.nativeElement.style.innerText = 'Realy?';
-    this.setBackground();
+    this.renderer.setStyle(this.element.nativeElement, 'background-image', this.trashIcon);
+    this.setBackgroundWithTreshIcon();
   }
 
   @HostListener('mouseleave') onMouseLeave() {
     this.highlight('#e48a8a');
-    this.setBackground();
-    this.element.nativeElement.style.width = '40px';
-    this.element.nativeElement.style['background-image'] = this.trashIcon;
-    this.element.nativeElement.innerText = '';
+    this.setBackgroundWithTreshIcon();
+    this.renderer.setStyle(this.element.nativeElement, 'width', '40px');
+    this.renderer.setProperty(this.element.nativeElement, 'innerText', '');
+    this.renderer.setStyle(this.element.nativeElement, 'background-image', this.trashIcon);
     this.clickCount = 0;
   }
 
   @HostListener('click', ['$event.target'])
   onClick() {
     if (this.clickCount == 0) {
-      this.element.nativeElement.innerText = 'DELETE?';
-      this.element.nativeElement.style.width = '80px';
-      this.element.nativeElement.style['background-image'] = '';
+      this.renderer.setProperty(this.element.nativeElement, 'innerText', 'DELETE?');
+      this.renderer.setStyle(this.element.nativeElement, 'width', '80px');
+      this.renderer.removeStyle(this.element.nativeElement, 'background-image');
       this.clickCount++;
     } else if (this.clickCount == 1) {
-      this.element.nativeElement.innerText = 'Realy?';
+      this.renderer.setProperty(this.element.nativeElement, 'innerText', 'Really?');
       this.clickCount++;
     } else {
-      this.element.nativeElement.style.width = '40px';
-      this.element.nativeElement.style['background-image'] = this.trashIcon;
-      this.element.nativeElement.innerText = '';
+      this.renderer.setStyle(this.element.nativeElement, 'width', '40px');
+      this.setBackgroundWithTreshIcon();
+      this.renderer.setProperty(this.element.nativeElement, 'innerText', '');
       this.delete.emit();
     }
   }
 
   private highlight(color: string) {
-    this.element.nativeElement.style.background = color;
+    this.renderer.setStyle(this.element.nativeElement, 'background', color);
   }
 
-  private setBackground() {
-    this.element.nativeElement.style['background-image'] = this.trashIcon;
-    this.element.nativeElement.style['background-size'] = '20px 24px';
-    this.element.nativeElement.style['background-repeat'] = 'no-repeat';
-    this.element.nativeElement.style['background-position'] = 'center';
+  private setBackgroundWithTreshIcon() {
+    this.renderer.setStyle(this.element.nativeElement, 'background-size', '20px 24px');
+    this.renderer.setStyle(this.element.nativeElement, 'background-repeat', 'no-repeat');
+    this.renderer.setStyle(this.element.nativeElement, 'background-position', 'center');
   }
+
 }
