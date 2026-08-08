@@ -9,6 +9,7 @@ import {
 
 @Directive({
   selector: '[terreDeleteConfirm]',
+  standalone: false,
 })
 export class TDeleteConfirmDirective {
   @Output()
@@ -48,7 +49,7 @@ export class TDeleteConfirmDirective {
     this.clickCount = 0;
   }
 
-  @HostListener('click', ['$event.target'])
+  @HostListener('click')
   onClick() {
     if (this.clickCount == 0) {
       this.renderer.setProperty(this.element.nativeElement, 'innerText', 'DELETE?');
